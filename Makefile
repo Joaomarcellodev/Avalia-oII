@@ -22,7 +22,10 @@ html_builder.o: html_builder.c html_builder.h html_tree.h text_utils.h stats.h
 text_utils.o: text_utils.c text_utils.h
 stats.o: stats.c stats.h
 
+test: $(TARGET)
+	sh tests/run_tests.sh
+
 clean:
 	rm -f $(TARGET) lex.yy.c *.o
 
-.PHONY: all clean
+.PHONY: all test clean
