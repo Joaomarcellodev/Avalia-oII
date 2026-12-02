@@ -126,6 +126,7 @@ void builder_text(const char *text)
     if (normalized == NULL)
         return;
     node_append_child(current, node_new_text(normalized));
+    stats_add_content(utf8_length(normalized));
     free(normalized);
 }
 
