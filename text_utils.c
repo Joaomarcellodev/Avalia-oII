@@ -48,3 +48,55 @@ long utf8_length(const char *text)
             count++;
     return count;
 }
+
+/* Length of the character reference starting at text, or 0 if none. */
+static size_t entity_length(const char *text)
+{
+    const char *p = text + 1;
+
+    if (*text != '&')
+        return 0;
+
+    if (*p == '#') {
+        p++;
+        if (*p == 'x' || *p == 'X') {
+            p++;
+            if (!isxdigit((unsigned char)*p))
+                return 0;
+            while (isxdigit((unsigned char)*p))
+                p++;
+        } else {
+            if (!isdigit((unsigned char)*p))
+                return 0;
+            while (isdigit((unsigned char)*p))
+                p++;
+        }
+    } else {
+        if (!isalpha((unsigned char)*p))
+            return 0;
+        while (isalnum((unsigned char)*p))
+            p++;
+    }
+
+    return *p == ';' ? (size_t)(p - text + 1) : 0;
+}
+
+long display_length(const char *text)
+{
+    long count = 0;
+    const char *p = text;
+
+    while (*p != '\0') {
+        size_t entity = entity_length(p);
+
+        if (entity > 0) {
+            count++;
+            p += entity;
+            continue;
+        }
+        if (((unsigned char)*p & 0xC0) != 0x80)
+            count++;
+        p++;
+    }
+    return count;
+}

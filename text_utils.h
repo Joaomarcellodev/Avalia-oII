@@ -16,4 +16,11 @@ char *normalize_whitespace(const char *text);
  */
 long utf8_length(const char *text);
 
+/*
+ * Number of characters a text shows on the page: like utf8_length, but each
+ * character reference (&amp;, &nbsp;, &#169;, &#xA9;) counts as a single
+ * character, since the browser renders it as one.
+ */
+long display_length(const char *text);
+
 #endif /* TEXT_UTILS_H */
