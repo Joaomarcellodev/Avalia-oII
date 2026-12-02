@@ -1,5 +1,16 @@
 %{
 #include <stdio.h>
+#include <ctype.h>
+
+/* Prints a text chunk ignoring chunks made only of whitespace. */
+static void print_text(const char *text)
+{
+    const char *p = text;
+    while (*p && isspace((unsigned char)*p))
+        p++;
+    if (*p != '\0')
+        printf("TEXT : %s\n", text);
+}
 %}
 
 %option noyywrap nounput noinput
@@ -22,7 +33,8 @@ UQ_VALUE  [^ \t\r\n"'=<>`]+
                               }
 "<"{NAME}                     { printf("OPEN : %s\n", yytext + 1); BEGIN(TAG); }
 "</"{NAME}{WS}?">"            { printf("CLOSE: %s\n", yytext); }
-.|\n                          { /* ignore everything else for now */ }
+[^<]+                         { print_text(yytext); }
+"<"                           { print_text(yytext); }
 
 <COMMENT>"-->"                { BEGIN(INITIAL); }
 <COMMENT>[^-]+                { /* comment body is discarded */ }
