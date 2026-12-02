@@ -36,3 +36,15 @@ char *normalize_whitespace(const char *text)
     }
     return result;
 }
+
+long utf8_length(const char *text)
+{
+    long count = 0;
+    const unsigned char *p;
+
+    /* Continuation bytes have the form 10xxxxxx and are not counted. */
+    for (p = (const unsigned char *)text; *p != '\0'; p++)
+        if ((*p & 0xC0) != 0x80)
+            count++;
+    return count;
+}
