@@ -52,7 +52,7 @@ void stats_print(FILE *out)
 {
     Stats stats = stats_get();
 
-    fprintf(out, "Quantidade de pares de tags HTML: %ld;\n", stats.tag_pairs);
-    fprintf(out, "Quantidade de linhas: %ld;\n", stats.lines);
-    fprintf(out, "Quantidade de caracteres do conteúdo: %ld.\n", stats.content_chars);
+    fprintf(out, "\u25CF Quantidade de pares de tags HTML: %ld;\n", stats.tag_pairs);
+    fprintf(out, "\u25CF Quantidade de linhas: %ld;\n", stats.lines);
+    fprintf(out, "\u25CF Quantidade de caracteres do conteúdo: %ld.\n", stats.content_chars);
 }

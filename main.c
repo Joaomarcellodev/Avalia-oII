@@ -63,8 +63,10 @@ int main(int argc, char *argv[])
     yylex();
     document = builder_finish();
 
+    printf("===== ESTRUTURA HIERÁRQUICA =====\n\n");
     tree_print(document, stdout);
-    printf("\n");
+
+    printf("\n=========== ESTATÍSTICAS ===========\n\n");
     stats_print(stdout);
 
     tree_free(document);
