@@ -1,0 +1,31 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<!doctype html>
+<html>
+├── <head>
+│   └── <title>
+│       └── "Edge cases"
+└── <body>
+    ├── <p class="spaced" data-empty="" title='single "quoted"'>
+    │   └── "Attributes with spaces"
+    ├── <p>
+    │   ├── "Line one"
+    │   ├── <br>
+    │   ├── "Line two"
+    │   ├── <br>
+    │   └── "Line three"
+    ├── <img src="photo.jpg" alt="photo">
+    ├── <div>
+    │   ├── <span>
+    │   │   └── "a"
+    │   └── <span>
+    │       └── "b"
+    ├── <p>
+    │   └── "2 &lt; 3 and 5 > 4"
+    └── <textarea rows="2">
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 14;
+● Quantidade de linhas: 14;
+● Quantidade de caracteres do conteúdo: 75.
