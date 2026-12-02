@@ -1,4 +1,5 @@
 #include "html_builder.h"
+#include "text_utils.h"
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -113,7 +114,13 @@ void builder_end_tag(const char *name)
 
 void builder_text(const char *text)
 {
-    node_append_child(current, node_new_text(text));
+    char *normalized = normalize_whitespace(text);
+
+    /* Whitespace used only to indent the source is not content. */
+    if (normalized == NULL)
+        return;
+    node_append_child(current, node_new_text(normalized));
+    free(normalized);
 }
 
 Node *builder_finish(void)

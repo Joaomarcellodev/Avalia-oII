@@ -3,7 +3,7 @@ CFLAGS  = -Wall -Wextra -std=gnu99 -O2
 LEX     = flex
 TARGET  = html_analyzer
 
-OBJS    = main.o lex.yy.o html_tree.o html_builder.o
+OBJS    = main.o lex.yy.o html_tree.o html_builder.o text_utils.o
 
 all: $(TARGET)
 
@@ -18,7 +18,8 @@ lex.yy.o: lex.yy.c html_builder.h html_tree.h
 
 main.o: main.c html_builder.h html_tree.h
 html_tree.o: html_tree.c html_tree.h
-html_builder.o: html_builder.c html_builder.h html_tree.h
+html_builder.o: html_builder.c html_builder.h html_tree.h text_utils.h
+text_utils.o: text_utils.c text_utils.h
 
 clean:
 	rm -f $(TARGET) lex.yy.c *.o
