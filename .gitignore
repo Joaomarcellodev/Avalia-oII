@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+lex.yy.c
+html_analyzer
+*.zip
+*.tar.gz
+
+# Assignment statement
+*.pdf
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
