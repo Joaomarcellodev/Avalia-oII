@@ -40,7 +40,7 @@ UQ_VALUE  [^ \t\r\n"'=<>`]+
 "<!"[Dd][Oo][Cc][Tt][Yy][Pp][Ee][^>]*">" {
                                 builder_doctype(yytext);
                               }
-"<?"[^>]*">"                   { /* processing instruction: ignored */ }
+"<?"[^>]*">"                  { /* processing instruction: ignored */ }
 "<!"[^->][^>]*">"             { /* other declarations: ignored */ }
 "<"{NAME}                     { builder_start_tag(yytext + 1); BEGIN(TAG); }
 "</"{NAME}{WS}?">"            {
