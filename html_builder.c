@@ -1,0 +1,109 @@
+#include "html_builder.h"
+
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+
+static Node *root;          /* document root */
+static Node *current;       /* innermost open element */
+static Node *pending;       /* element whose start tag is being read */
+static char *pending_attr;  /* attribute name waiting for a value */
+
+static char *lowercase_copy(const char *s)
+{
+    char *copy = strdup(s);
+    char *p;
+
+    if (copy == NULL) {
+        perror("strdup");
+        exit(EXIT_FAILURE);
+    }
+    for (p = copy; *p != '\0'; p++)
+        *p = (char)tolower((unsigned char)*p);
+    return copy;
+}
+
+/* Stores an attribute that was declared without a value (boolean). */
+static void flush_pending_attribute(void)
+{
+    if (pending != NULL && pending_attr != NULL)
+        node_add_attribute(pending, pending_attr, NULL);
+    free(pending_attr);
+    pending_attr = NULL;
+}
+
+void builder_init(void)
+{
+    root = node_new(NODE_ROOT);
+    current = root;
+    pending = NULL;
+    pending_attr = NULL;
+}
+
+void builder_doctype(const char *declaration)
+{
+    node_append_child(current, node_new_doctype(declaration));
+}
+
+void builder_start_tag(const char *name)
+{
+    char *lower = lowercase_copy(name);
+
+    pending = node_new_element(lower);
+    free(lower);
+    node_append_child(current, pending);
+}
+
+void builder_attribute_name(const char *name)
+{
+    flush_pending_attribute();
+    pending_attr = lowercase_copy(name);
+}
+
+void builder_attribute_value(const char *value)
+{
+    if (pending != NULL && pending_attr != NULL)
+        node_add_attribute(pending, pending_attr, value);
+    free(pending_attr);
+    pending_attr = NULL;
+}
+
+void builder_end_start_tag(int self_closing)
+{
+    flush_pending_attribute();
+    if (pending == NULL)
+        return;
+
+    if (!self_closing)
+        current = pending;
+    pending = NULL;
+}
+
+void builder_end_tag(const char *name)
+{
+    Node *node;
+
+    /* Look for the nearest open element with the same name. */
+    for (node = current; node != NULL && node != root; node = node->parent) {
+        if (strcasecmp(node->name, name) == 0) {
+            current = node->parent;
+            return;
+        }
+    }
+    /* Unmatched closing tag: ignored, documents are assumed well formed. */
+}
+
+void builder_text(const char *text)
+{
+    node_append_child(current, node_new_text(text));
+}
+
+Node *builder_finish(void)
+{
+    Node *result = root;
+
+    flush_pending_attribute();
+    root = current = pending = NULL;
+    return result;
+}
