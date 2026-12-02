@@ -87,10 +87,13 @@ static void print_attributes(const Node *node, FILE *out)
     const Attribute *attr;
 
     for (attr = node->attrs; attr != NULL; attr = attr->next) {
-        if (attr->value != NULL)
-            fprintf(out, " %s=\"%s\"", attr->name, attr->value);
-        else
+        if (attr->value == NULL)
             fprintf(out, " %s", attr->name);
+        else if (strchr(attr->value, '"') != NULL)
+            /* keep the value readable when it contains double quotes */
+            fprintf(out, " %s='%s'", attr->name, attr->value);
+        else
+            fprintf(out, " %s=\"%s\"", attr->name, attr->value);
     }
 }
 
