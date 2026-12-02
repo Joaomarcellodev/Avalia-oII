@@ -24,6 +24,8 @@ static char *unquote(char *value, int length)
 %x TAG
 %x ATTR_VALUE
 %x COMMENT
+%x SCRIPT
+%x STYLE
 
 NAME      [A-Za-z][A-Za-z0-9-]*
 ATTR      [A-Za-z_:@][A-Za-z0-9_:.@-]*
@@ -55,8 +57,27 @@ UQ_VALUE  [^ \t\r\n"'=<>`]+
 <TAG>{ATTR}                   { builder_attribute_name(yytext); }
 <TAG>{WS}?"="{WS}?            { BEGIN(ATTR_VALUE); }
 <TAG>"/>"                     { builder_end_start_tag(1); BEGIN(INITIAL); }
-<TAG>">"                      { builder_end_start_tag(0); BEGIN(INITIAL); }
+<TAG>">"                      {
+                                /* script and style hold raw text, not markup */
+                                switch (builder_end_start_tag(0)) {
+                                case RAW_SCRIPT: BEGIN(SCRIPT); break;
+                                case RAW_STYLE:  BEGIN(STYLE);  break;
+                                default:         BEGIN(INITIAL); break;
+                                }
+                              }
 <TAG>.                        { /* ignore unexpected characters */ }
+
+<SCRIPT>"</"[Ss][Cc][Rr][Ii][Pp][Tt]{WS}?">" {
+                                builder_end_tag("script");
+                                BEGIN(INITIAL);
+                              }
+<SCRIPT>[^<]+|"<"             { builder_raw_text(yytext); }
+
+<STYLE>"</"[Ss][Tt][Yy][Ll][Ee]{WS}?">" {
+                                builder_end_tag("style");
+                                BEGIN(INITIAL);
+                              }
+<STYLE>[^<]+|"<"              { builder_raw_text(yytext); }
 
 <ATTR_VALUE>{DQ_VALUE}|{SQ_VALUE} {
                                 builder_attribute_value(unquote(yytext, yyleng));
