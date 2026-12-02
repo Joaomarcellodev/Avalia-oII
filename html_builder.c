@@ -1,4 +1,5 @@
 #include "html_builder.h"
+#include "stats.h"
 #include "text_utils.h"
 
 #include <ctype.h>
@@ -92,6 +93,10 @@ void builder_end_start_tag(int self_closing)
     if (pending == NULL)
         return;
 
+    /* br and img have no end tag but are counted as a pair. */
+    if (strcmp(pending->name, "br") == 0 || strcmp(pending->name, "img") == 0)
+        stats_add_tag_pair();
+
     /* Void and self-closing elements cannot have children. */
     if (!self_closing && !is_void_element(pending->name))
         current = pending;
@@ -105,6 +110,7 @@ void builder_end_tag(const char *name)
     /* Look for the nearest open element with the same name. */
     for (node = current; node != NULL && node != root; node = node->parent) {
         if (strcasecmp(node->name, name) == 0) {
+            stats_add_tag_pair();
             current = node->parent;
             return;
         }
