@@ -4,10 +4,13 @@
 
 %option noyywrap nounput noinput
 
+NAME    [A-Za-z][A-Za-z0-9-]*
+
 %%
 
-"<html>"    { printf("TAG: %s\n", yytext); }
-.|\n        { /* ignore everything else for now */ }
+"<"{NAME}">"      { printf("OPEN : %s\n", yytext); }
+"</"{NAME}">"     { printf("CLOSE: %s\n", yytext); }
+.|\n              { /* ignore everything else for now */ }
 
 %%
 
