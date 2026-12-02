@@ -1,21 +1,24 @@
 %{
 #include <stdio.h>
-#include <ctype.h>
+#include <string.h>
 
-/* Prints a text chunk ignoring chunks made only of whitespace. */
-static void print_text(const char *text)
+#include "html_builder.h"
+
+/* Strips the surrounding quotes of an attribute value in place. */
+static char *unquote(char *value, int length)
 {
-    const char *p = text;
-    while (*p && isspace((unsigned char)*p))
-        p++;
-    if (*p != '\0')
-        printf("TEXT : %s\n", text);
+    if (length >= 2 && (value[0] == '"' || value[0] == '\'')) {
+        value[length - 1] = '\0';
+        return value + 1;
+    }
+    return value;
 }
 %}
 
 %option noyywrap nounput noinput
 
 %x TAG
+%x ATTR_VALUE
 %x COMMENT
 
 NAME      [A-Za-z][A-Za-z0-9-]*
@@ -29,30 +32,33 @@ UQ_VALUE  [^ \t\r\n"'=<>`]+
 
 "<!--"                        { BEGIN(COMMENT); }
 "<!"[Dd][Oo][Cc][Tt][Yy][Pp][Ee][^>]*">" {
-                                printf("DOCTYPE: %s\n", yytext);
+                                builder_doctype(yytext);
                               }
-"<"{NAME}                     { printf("OPEN : %s\n", yytext + 1); BEGIN(TAG); }
-"</"{NAME}{WS}?">"            { printf("CLOSE: %s\n", yytext); }
-[^<]+                         { print_text(yytext); }
-"<"                           { print_text(yytext); }
+"<"{NAME}                     { builder_start_tag(yytext + 1); BEGIN(TAG); }
+"</"{NAME}{WS}?">"            {
+                                char *name = yytext + 2;
+                                name[strcspn(name, " \t\r\n>")] = '\0';
+                                builder_end_tag(name);
+                              }
+[^<]+                         { builder_text(yytext); }
+"<"                           { builder_text(yytext); }
 
 <COMMENT>"-->"                { BEGIN(INITIAL); }
 <COMMENT>[^-]+                { /* comment body is discarded */ }
 <COMMENT>"-"                  { /* single dash inside comment */ }
 
 <TAG>{WS}                     { /* skip whitespace between attributes */ }
-<TAG>{ATTR}{WS}?={WS}?({DQ_VALUE}|{SQ_VALUE}|{UQ_VALUE}) {
-                                printf("  ATTR : %s\n", yytext);
-                              }
-<TAG>{ATTR}                   { printf("  ATTR : %s (no value)\n", yytext); }
-<TAG>"/>"                     { BEGIN(INITIAL); }
-<TAG>">"                      { BEGIN(INITIAL); }
+<TAG>{ATTR}                   { builder_attribute_name(yytext); }
+<TAG>{WS}?"="{WS}?            { BEGIN(ATTR_VALUE); }
+<TAG>"/>"                     { builder_end_start_tag(1); BEGIN(INITIAL); }
+<TAG>">"                      { builder_end_start_tag(0); BEGIN(INITIAL); }
 <TAG>.                        { /* ignore unexpected characters */ }
 
-%%
+<ATTR_VALUE>{DQ_VALUE}|{SQ_VALUE} {
+                                builder_attribute_value(unquote(yytext, yyleng));
+                                BEGIN(TAG);
+                              }
+<ATTR_VALUE>{UQ_VALUE}        { builder_attribute_value(yytext); BEGIN(TAG); }
+<ATTR_VALUE>.|\n              { yyless(0); builder_attribute_value(""); BEGIN(TAG); }
 
-int main(void)
-{
-    yylex();
-    return 0;
-}
+%%
