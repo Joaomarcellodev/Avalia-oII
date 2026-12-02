@@ -80,12 +80,7 @@ void node_append_child(Node *parent, Node *child)
     parent->last_child = child;
 }
 
-#define INDENT_WIDTH 2
-
-static void print_indent(FILE *out, int depth)
-{
-    fprintf(out, "%*s", depth * INDENT_WIDTH, "");
-}
+#define PREFIX_MAX 4096
 
 static void print_attributes(const Node *node, FILE *out)
 {
@@ -99,44 +94,73 @@ static void print_attributes(const Node *node, FILE *out)
     }
 }
 
-static void print_node(const Node *node, FILE *out, int depth)
+/* Prints the node label (tag, text or doctype) without line prefix. */
+static void print_label(const Node *node, FILE *out)
+{
+    switch (node->type) {
+    case NODE_DOCTYPE:
+        fprintf(out, "%s", node->text);
+        break;
+    case NODE_TEXT:
+        if (node->hidden)
+            fprintf(out, "[%s]", node->text);
+        else
+            fprintf(out, "\"%s\"", node->text);
+        break;
+    case NODE_ELEMENT:
+        fprintf(out, "<%s", node->name);
+        print_attributes(node, out);
+        fprintf(out, ">");
+        break;
+    case NODE_ROOT:
+        break;
+    }
+    fprintf(out, "\n");
+}
+
+/*
+ * Prints the children of a node drawing the branches of the tree.
+ * prefix holds the vertical lines inherited from the ancestors.
+ */
+static void print_children(const Node *node, FILE *out, char *prefix, size_t length)
 {
     const Node *child;
 
-    switch (node->type) {
-    case NODE_ROOT:
-        for (child = node->first_child; child != NULL; child = child->next_sibling)
-            print_node(child, out, depth);
-        return;
+    for (child = node->first_child; child != NULL; child = child->next_sibling) {
+        int last = child->next_sibling == NULL;
+        const char *branch = last ? "\u2514\u2500\u2500 " : "\u251C\u2500\u2500 ";
+        const char *stem = last ? "    " : "\u2502   ";
+        size_t stem_length = strlen(stem);
 
-    case NODE_DOCTYPE:
-        print_indent(out, depth);
-        fprintf(out, "%s\n", node->text);
-        return;
+        fprintf(out, "%s%s", prefix, branch);
+        print_label(child, out);
 
-    case NODE_TEXT:
-        print_indent(out, depth);
-        if (node->hidden)
-            fprintf(out, "[%s]\n", node->text);
-        else
-            fprintf(out, "\"%s\"\n", node->text);
-        return;
+        if (child->first_child == NULL)
+            continue;
 
-    case NODE_ELEMENT:
-        print_indent(out, depth);
-        fprintf(out, "<%s", node->name);
-        print_attributes(node, out);
-        fprintf(out, ">\n");
-        for (child = node->first_child; child != NULL; child = child->next_sibling)
-            print_node(child, out, depth + 1);
-        return;
+        if (length + stem_length < PREFIX_MAX) {
+            memcpy(prefix + length, stem, stem_length + 1);
+            print_children(child, out, prefix, length + stem_length);
+            prefix[length] = '\0';
+        } else {
+            print_children(child, out, prefix, length);
+        }
     }
 }
 
 void tree_print(const Node *root, FILE *out)
 {
-    if (root != NULL)
-        print_node(root, out, 0);
+    char prefix[PREFIX_MAX] = "";
+    const Node *child;
+
+    if (root == NULL)
+        return;
+
+    /* Top-level nodes (doctype, html) are printed without branches. */
+    for (child = root->first_child; child != NULL; child = child->next_sibling) {
+        print_label(child, out);
+        print_children(child, out, prefix, 0);
+    }
 }
 
 void tree_free(Node *node)
