@@ -10,6 +10,22 @@ static Node *current;       /* innermost open element */
 static Node *pending;       /* element whose start tag is being read */
 static char *pending_attr;  /* attribute name waiting for a value */
 
+/* Elements that never have an end tag (HTML void elements). */
+static const char *const VOID_ELEMENTS[] = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr", NULL
+};
+
+static int is_void_element(const char *name)
+{
+    int i;
+
+    for (i = 0; VOID_ELEMENTS[i] != NULL; i++)
+        if (strcasecmp(name, VOID_ELEMENTS[i]) == 0)
+            return 1;
+    return 0;
+}
+
 static char *lowercase_copy(const char *s)
 {
     char *copy = strdup(s);
@@ -75,7 +91,8 @@ void builder_end_start_tag(int self_closing)
     if (pending == NULL)
         return;
 
-    if (!self_closing)
+    /* Void and self-closing elements cannot have children. */
+    if (!self_closing && !is_void_element(pending->name))
         current = pending;
     pending = NULL;
 }
