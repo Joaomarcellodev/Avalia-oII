@@ -3,6 +3,10 @@
 #include <string.h>
 
 #include "html_builder.h"
+#include "stats.h"
+
+/* Every matched token passes through the statistics (line counting). */
+#define YY_USER_ACTION stats_consume_input(yytext, yyleng);
 
 /* Strips the surrounding quotes of an attribute value in place. */
 static char *unquote(char *value, int length)

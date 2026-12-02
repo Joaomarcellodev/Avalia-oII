@@ -3,6 +3,7 @@
 
 #include "html_builder.h"
 #include "html_tree.h"
+#include "stats.h"
 
 extern FILE *yyin;
 extern int yylex(void);
@@ -27,11 +28,14 @@ int main(int argc, char *argv[])
         yyin = stdin;
     }
 
+    stats_reset();
     builder_init();
     yylex();
     document = builder_finish();
 
     tree_print(document, stdout);
+    printf("\n");
+    stats_print(stdout);
 
     tree_free(document);
     if (yyin != stdin)
