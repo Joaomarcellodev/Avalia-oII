@@ -1,0 +1,20 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<!DOCTYPE html>
+<html>
+├── <head>
+│   ├── <title>
+│   │   └── "Script and style"
+│   ├── <style>
+│   │   └── [body > p { color: red; }]
+│   └── <script type="text/javascript">
+│       └── [if (a < b && b > c) { document.write("<p>not a tag</p>"); }]
+└── <body>
+    └── <p>
+        └── "Only this is content"
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 7;
+● Quantidade de linhas: 15;
+● Quantidade de caracteres do conteúdo: 36.

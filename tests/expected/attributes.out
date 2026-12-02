@@ -1,0 +1,19 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<html lang="pt-BR">
+├── <head>
+│   ├── <meta charset="UTF-8">
+│   ├── <title>
+│   │   └── "Attributes"
+│   └── <link rel="stylesheet" href="style.css">
+└── <body class="main" id="top">
+    ├── <a href="https://example.com" target="_blank">
+    │   └── "Link"
+    ├── <input type="checkbox" checked disabled>
+    └── <img src="logo.png" alt="Logo">
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 6;
+● Quantidade de linhas: 12;
+● Quantidade de caracteres do conteúdo: 14.

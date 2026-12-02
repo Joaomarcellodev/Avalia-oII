@@ -1,0 +1,16 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<!DOCTYPE html>
+<html>
+├── <head>
+│   └── <title>
+│       └── "Comments"
+└── <body>
+    └── <p>
+        └── "Visible text"
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 5;
+● Quantidade de linhas: 15;
+● Quantidade de caracteres do conteúdo: 20.

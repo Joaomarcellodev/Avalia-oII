@@ -1,0 +1,16 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<html>
+└── <body>
+    ├── <p>
+    │   └── "Fish &amp; chips"
+    ├── <p>
+    │   └── "&lt;tag&gt; &copy; 2026&nbsp;&#169; &#xA9;"
+    └── <p>
+        └── "Lone & ampersand"
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 5;
+● Quantidade de linhas: 7;
+● Quantidade de caracteres do conteúdo: 44.

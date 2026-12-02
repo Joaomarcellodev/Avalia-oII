@@ -1,0 +1,17 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<html>
+├── <head>
+│   └── <title>
+│       └── "Simple page"
+└── <body>
+    ├── <h1>
+    │   └── "Hello"
+    └── <p>
+        └── "First paragraph."
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 6;
+● Quantidade de linhas: 9;
+● Quantidade de caracteres do conteúdo: 32.

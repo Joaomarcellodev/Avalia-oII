@@ -1,0 +1,83 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+├── <head>
+│   ├── <meta charset="UTF-8">
+│   ├── <meta name="viewport" content="width=device-width, initial-scale=1.0">
+│   ├── <title>
+│   │   └── "Compiladores - Trabalho Prático II"
+│   ├── <link rel="stylesheet" href="estilo.css">
+│   └── <style>
+│       └── [body { font-family: sans-serif; } .destaque { color: #c00; }]
+└── <body>
+    ├── <header>
+    │   ├── <h1>
+    │   │   └── "Analisador de HTML"
+    │   └── <nav>
+    │       └── <ul>
+    │           ├── <li>
+    │           │   └── <a href="#introducao">
+    │           │       └── "Introdução"
+    │           ├── <li>
+    │           │   └── <a href="#flex">
+    │           │       └── "Flex"
+    │           └── <li>
+    │               └── <a href="#contato">
+    │                   └── "Contato"
+    ├── <main>
+    │   ├── <section id="introducao">
+    │   │   ├── <h2>
+    │   │   │   └── "Introdução"
+    │   │   ├── <p>
+    │   │   │   ├── "Este documento é usado para testar o"
+    │   │   │   ├── <strong>
+    │   │   │   │   └── "analisador léxico"
+    │   │   │   ├── "construído com o"
+    │   │   │   ├── <em>
+    │   │   │   │   └── "Flex"
+    │   │   │   └── "."
+    │   │   └── <img src="flex.png" alt="Logotipo do Flex" width="120">
+    │   ├── <section id="flex">
+    │   │   ├── <h2>
+    │   │   │   └── "Sobre o Flex"
+    │   │   ├── <p>
+    │   │   │   ├── "O Flex gera analisadores a partir de expressões regulares."
+    │   │   │   ├── <br>
+    │   │   │   └── "Cada padrão é associado a uma ação em C."
+    │   │   └── <table class="destaque">
+    │   │       ├── <tr>
+    │   │       │   ├── <th>
+    │   │       │   │   └── "Etapa"
+    │   │       │   └── <th>
+    │   │       │       └── "Descrição"
+    │   │       ├── <tr>
+    │   │       │   ├── <td>
+    │   │       │   │   └── "1"
+    │   │       │   └── <td>
+    │   │       │       └── "Reconhecer uma tag"
+    │   │       └── <tr>
+    │   │           ├── <td>
+    │   │           │   └── "2"
+    │   │           └── <td>
+    │   │               └── "Reconhecer todas as tags"
+    │   └── <section id="contato">
+    │       ├── <h2>
+    │       │   └── "Contato"
+    │       └── <form action="/enviar" method="post">
+    │           ├── <label for="nome">
+    │           │   └── "Nome:"
+    │           ├── <input type="text" id="nome" name="nome" required>
+    │           └── <button type="submit">
+    │               └── "Enviar"
+    ├── <footer>
+    │   └── <p>
+    │       └── "&copy; 2026 &mdash; Disciplina de Compiladores"
+    └── <script>
+        └── [document.querySelector("button").addEventListener("click", function () { if (1 < 2) { console.log("<ok>"); } });]
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 44;
+● Quantidade de linhas: 78;
+● Quantidade de caracteres do conteúdo: 378.

@@ -1,0 +1,42 @@
+===== ESTRUTURA HIERÁRQUICA =====
+
+<!DOCTYPE HTML>
+<html>
+├── <head>
+│   └── <title>
+│       └── "Nested elements"
+└── <body>
+    └── <div class="container" id="main" data-role="page">
+        ├── <h1>
+        │   ├── "Main"
+        │   └── <em>
+        │       └── "title"
+        ├── <ul>
+        │   ├── <li>
+        │   │   ├── "First"
+        │   │   └── <strong>
+        │   │       └── "item"
+        │   ├── <li>
+        │   │   ├── "Second item"
+        │   │   ├── <br>
+        │   │   └── "with a line break"
+        │   └── <li>
+        │       └── <a href="#">
+        │           └── "Third"
+        └── <table border="1">
+            ├── <tr>
+            │   ├── <th>
+            │   │   └── "Name"
+            │   └── <th>
+            │       └── "Age"
+            └── <tr>
+                ├── <td>
+                │   └── "Ana"
+                └── <td>
+                    └── "21"
+
+=========== ESTATÍSTICAS ===========
+
+● Quantidade de pares de tags HTML: 21;
+● Quantidade de linhas: 22;
+● Quantidade de caracteres do conteúdo: 78.
