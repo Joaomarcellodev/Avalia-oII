@@ -39,6 +39,7 @@ Node *node_new_doctype(const char *declaration);
 void node_add_attribute(Node *node, const char *name, const char *value);
 void node_append_child(Node *parent, Node *child);
 
+void tree_print(const Node *root, FILE *out);
 void tree_free(Node *node);
 
 #endif /* HTML_TREE_H */

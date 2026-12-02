@@ -80,6 +80,62 @@ void node_append_child(Node *parent, Node *child)
     parent->last_child = child;
 }
 
+#define INDENT_WIDTH 2
+
+static void print_indent(FILE *out, int depth)
+{
+    fprintf(out, "%*s", depth * INDENT_WIDTH, "");
+}
+
+static void print_attributes(const Node *node, FILE *out)
+{
+    const Attribute *attr;
+
+    for (attr = node->attrs; attr != NULL; attr = attr->next) {
+        if (attr->value != NULL)
+            fprintf(out, " %s=\"%s\"", attr->name, attr->value);
+        else
+            fprintf(out, " %s", attr->name);
+    }
+}
+
+static void print_node(const Node *node, FILE *out, int depth)
+{
+    const Node *child;
+
+    switch (node->type) {
+    case NODE_ROOT:
+        for (child = node->first_child; child != NULL; child = child->next_sibling)
+            print_node(child, out, depth);
+        return;
+
+    case NODE_DOCTYPE:
+        print_indent(out, depth);
+        fprintf(out, "%s\n", node->text);
+        return;
+
+    case NODE_TEXT:
+        print_indent(out, depth);
+        fprintf(out, "\"%s\"\n", node->text);
+        return;
+
+    case NODE_ELEMENT:
+        print_indent(out, depth);
+        fprintf(out, "<%s", node->name);
+        print_attributes(node, out);
+        fprintf(out, ">\n");
+        for (child = node->first_child; child != NULL; child = child->next_sibling)
+            print_node(child, out, depth + 1);
+        return;
+    }
+}
+
+void tree_print(const Node *root, FILE *out)
+{
+    if (root != NULL)
+        print_node(root, out, 0);
+}
+
 void tree_free(Node *node)
 {
     Node *child;
