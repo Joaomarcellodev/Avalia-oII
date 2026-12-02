@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Página de exemplo usada para testar o analisador -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiladores - Trabalho Prático II</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        body { font-family: sans-serif; }
+        .destaque { color: #c00; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Analisador de HTML</h1>
+        <nav>
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#flex">Flex</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="introducao">
+            <h2>Introdução</h2>
+            <p>
+                Este documento é usado para testar o
+                <strong>analisador léxico</strong> construído com o
+                <em>Flex</em>.
+            </p>
+            <img src="flex.png" alt="Logotipo do Flex" width="120">
+        </section>
+
+        <section id="flex">
+            <h2>Sobre o Flex</h2>
+            <p>O Flex gera analisadores a partir de expressões regulares.<br>
+            Cada padrão é associado a uma ação em C.</p>
+            <!-- Tabela com as etapas -->
+            <table class="destaque">
+                <tr>
+                    <th>Etapa</th>
+                    <th>Descrição</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Reconhecer uma tag</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Reconhecer todas as tags</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <form action="/enviar" method="post">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 &mdash; Disciplina de Compiladores</p>
+    </footer>
+
+    <script>
+        document.querySelector("button").addEventListener("click", function () {
+            if (1 < 2) { console.log("<ok>"); }
+        });
+    </script>
+</body>
+</html>
