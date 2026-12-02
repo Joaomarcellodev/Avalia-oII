@@ -116,7 +116,10 @@ static void print_node(const Node *node, FILE *out, int depth)
 
     case NODE_TEXT:
         print_indent(out, depth);
-        fprintf(out, "\"%s\"\n", node->text);
+        if (node->hidden)
+            fprintf(out, "[%s]\n", node->text);
+        else
+            fprintf(out, "\"%s\"\n", node->text);
         return;
 
     case NODE_ELEMENT:

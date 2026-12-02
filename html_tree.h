@@ -23,6 +23,7 @@ typedef struct Node {
     NodeType type;
     char *name;              /* tag name (elements only) */
     char *text;              /* text content or doctype declaration */
+    int hidden;              /* text not displayed by the page (script/style) */
     Attribute *attrs;
     Attribute *last_attr;
     struct Node *parent;
